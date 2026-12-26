@@ -1,6 +1,4 @@
-import 'package:flutter/foundation.dart';
-
-class Profile with ChangeNotifier {
+class Profile {
   String? id;
   String username;
   String? firstName;
@@ -43,12 +41,11 @@ class Profile with ChangeNotifier {
 
   static Profile blankWithID(String id) => Profile(id: id, username: '');
 
-  void updateFrom(Profile other, {bool notify = true}) {
+  void updateFrom(Profile other) {
     username = other.username;
     firstName = other.firstName;
     lastName = other.lastName;
     country = other.country;
     imagePath = other.imagePath;
-    if (notify) notifyListeners();
   }
 }

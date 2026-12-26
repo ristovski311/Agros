@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 export 'profiles.dart';
+export 'storage.dart';
+export 'tags.dart';
 
 class Database with ChangeNotifier {
   Database.internal();

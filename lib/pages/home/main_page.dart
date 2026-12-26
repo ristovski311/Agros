@@ -1,5 +1,10 @@
 import 'package:agros/main.dart';
+import 'package:agros/pages/feed/main_page.dart';
+import 'package:agros/pages/home/components/home_navigation_bar.dart';
 import 'package:agros/pages/home/controller.dart';
+import 'package:agros/pages/marketplace/main_page.dart';
+import 'package:agros/pages/messages/main_page.dart';
+import 'package:agros/pages/profile/main_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeMainPage extends StatefulWidget {
@@ -32,25 +37,27 @@ class _HomeMainPageState extends State<HomeMainPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Agros'),
-        actions: [
-          IconButton(
-            tooltip: 'Log out'.tr,
-            icon: const Icon(Icons.logout),
-            onPressed: _logout,
-          ),
-        ],
-      ),
-      body: ListenableBuilder(
-        listenable: controller,
-        builder: (context, _) => Center(
-          child: Text(
-            '${'Hello'.tr}, ${currentUser.displayName}!',
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) => Scaffold(
+        extendBody: true,
+        appBar: AppBar(
+          title: const Text('Agros'),
+          actions: [
+            IconButton(
+              tooltip: 'Log out'.tr,
+              icon: const Icon(Icons.logout),
+              onPressed: _logout,
+            ),
+          ],
         ),
+        body: {
+          HomePage.feed: const FeedMainPage(),
+          HomePage.messages: const MessagesMainPage(),
+          HomePage.marketplace: const MarketplaceMainPage(),
+          HomePage.profile: const ProfileMainPage(),
+        }[controller.page]!,
+        bottomNavigationBar: HomeNavigationBar(controller: controller),
       ),
     );
   }
