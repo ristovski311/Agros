@@ -1,3 +1,4 @@
+import 'package:agros/classes/database/database.dart';
 import 'package:agros/classes/models/country.dart';
 import 'package:agros/classes/models/profile.dart';
 import 'package:agros/classes/models/tag.dart';
@@ -34,6 +35,11 @@ class ProfileController extends ChangeNotifier {
   bool get isUploadingPicture => currentUser.isUploadingPicture;
 
   bool get hasPicture => currentUser.hasPicture;
+
+  String? get pictureCacheKey {
+    final path = profile.imagePath;
+    return path == null ? null : Database().profilePictureCacheKey(path);
+  }
 
   Country? get country => Country.fromCode(profile.country);
 

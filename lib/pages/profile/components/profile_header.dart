@@ -44,7 +44,7 @@ class ProfileHeader extends StatelessWidget {
             top: bannerHeight - avatarSize / 2,
             child: ProfileAvatar(
               imageURL: controller.pictureURL,
-              cacheKey: controller.profile.imagePath,
+              cacheKey: controller.pictureCacheKey,
               isFetching: controller.isLoadingPictureURL,
               isLoading: controller.isUploadingPicture,
               onTap: onPictureTap,

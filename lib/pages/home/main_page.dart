@@ -51,12 +51,15 @@ class _HomeMainPageState extends State<HomeMainPage> {
             ),
           ],
         ),
-        body: {
-          HomePage.feed: const FeedMainPage(),
-          HomePage.messages: const MessagesMainPage(),
-          HomePage.marketplace: const MarketplaceMainPage(),
-          HomePage.profile: const ProfileMainPage(),
-        }[controller.page]!,
+        body: IndexedStack(
+          index: controller.page.index,
+          children: const [
+            FeedMainPage(),
+            MessagesMainPage(),
+            MarketplaceMainPage(),
+            ProfileMainPage(),
+          ],
+        ),
         bottomNavigationBar: HomeNavigationBar(controller: controller),
       ),
     );
